@@ -1,19 +1,11 @@
-# Godot Нейросеть (GDScript)
+# # Godot Neural Network 4 - Russian Documentation
 
-Реализация нейронной сети для Godot 4.x на чистом GDScript.
+# Godot Neural Network 4
 
-## ✨ Особенности
+Russian documentation for the Pure GDScript Neural Network project.
 
-- 🧠 **Готовность к работе** - Поддержка пред-обученных весов для мгновенной работы текстовой предиктивной модели.
-- ⚡ **GDScript** - Вся логика написана на встроенном скриптовом языке Godot 4. 
-- 🎨 **Современный UI** - Интерактивная визуализация топологии сети.
-- 🎯 **Два режима** - Базовый тест XOR + ИИ генерация текста на базе встроенной базы данных API Godot.
-
-## 🚀 Быстрый старт
-
-1. Запустите Godot 4.
-2. Нажмите **Import** и выберите папку этого репозитория.
-3. Запустите проект.
-
-## 📄 Лицензия
-MIT License.
+## Features
+- Pure GDScript
+- - Real-time visualization
+  - - Pre-trained models support
+    - 
