@@ -1,0 +1,465 @@
+[gd_scene load_steps=11 format=3 uid="uid://c5q3x5y2r2q3j"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_x1r2q"]
+[ext_resource type="Script" path="res://network_visualizer.gd" id="2_network_vis"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.02, 0.02, 0.04, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.08, 0.08, 0.12, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.4, 0.9, 0.15)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.25, 0.35, 0.85, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0.3, 0.45, 0.95, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+bg_color = Color(0.2, 0.25, 0.7, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stats_panel"]
+bg_color = Color(0.05, 0.05, 0.08, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.4, 0.9, 0.25)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input"]
+bg_color = Color(0.1, 0.1, 0.15, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.4, 0.9, 0.3)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_textedit"]
+bg_color = Color(0.06, 0.06, 0.1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.4, 0.9, 0.2)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x1r2q")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="Columns" type="HBoxContainer" parent="ScrollContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="LeftColumn" type="VBoxContainer" parent="ScrollContainer/MarginContainer/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="ScrollContainer/MarginContainer/Columns/LeftColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "🧠 Godot Neural AI"
+
+[node name="VisualizerBlock" type="VBoxContainer" parent="ScrollContainer/MarginContainer/Columns/LeftColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="VisualizerPanel" type="PanelContainer" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/VisualizerBlock"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VisualizerMargin" type="MarginContainer" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/VisualizerBlock/VisualizerPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Visualizer" type="Control" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/VisualizerBlock/VisualizerPanel/VisualizerMargin"]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("2_network_vis")
+
+[node name="StatusLabel" type="Label" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/VisualizerBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.7, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "⚡ Инициализация..."
+horizontal_alignment = 1
+
+[node name="StatsPanel" type="PanelContainer" parent="ScrollContainer/MarginContainer/Columns/LeftColumn"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stats_panel")
+
+[node name="StatsMargin" type="MarginContainer" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/StatsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="StatsGrid" type="GridContainer" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/StatsPanel/StatsMargin"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="LossTitle" type="Label" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/StatsPanel/StatsMargin/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.6, 1)
+theme_override_font_sizes/font_size = 11
+text = "📉 LOSS"
+
+[node name="EpochTitle" type="Label" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/StatsPanel/StatsMargin/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.6, 1)
+theme_override_font_sizes/font_size = 11
+text = "🔄 ЭПОХА"
+
+[node name="SpeedTitle" type="Label" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/StatsPanel/StatsMargin/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.6, 1)
+theme_override_font_sizes/font_size = 11
+text = "⚡ СКОРОСТЬ"
+
+[node name="TimeTitle" type="Label" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/StatsPanel/StatsMargin/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.6, 1)
+theme_override_font_sizes/font_size = 11
+text = "⏱️ ВРЕМЯ"
+
+[node name="LossValue" type="Label" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/StatsPanel/StatsMargin/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "—"
+
+[node name="EpochValue" type="Label" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/StatsPanel/StatsMargin/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "—"
+
+[node name="SpeedValue" type="Label" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/StatsPanel/StatsMargin/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 18
+text = "—"
+
+[node name="TimeValue" type="Label" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/StatsPanel/StatsMargin/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.7, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "—"
+
+[node name="TrainProgressBar" type="ProgressBar" parent="ScrollContainer/MarginContainer/Columns/LeftColumn"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+show_percentage = false
+
+[node name="Spacer1" type="Control" parent="ScrollContainer/MarginContainer/Columns/LeftColumn"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="XORBlock" type="PanelContainer" parent="ScrollContainer/MarginContainer/Columns/LeftColumn"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="XORMargin" type="MarginContainer" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/XORBlock"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="XORContent" type="VBoxContainer" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/XORBlock/XORMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="Label" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/XORBlock/XORMargin/XORContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+text = "⚙️ Логическая Матрица (XOR)"
+
+[node name="InputRow" type="HBoxContainer" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/XORBlock/XORMargin/XORContent"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Input1" type="LineEdit" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/XORBlock/XORMargin/XORContent/InputRow"]
+custom_minimum_size = Vector2(80, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+text = "0"
+placeholder_text = "Вход 1"
+alignment = 1
+
+[node name="Input2" type="LineEdit" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/XORBlock/XORMargin/XORContent/InputRow"]
+custom_minimum_size = Vector2(80, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+text = "0"
+placeholder_text = "Вход 2"
+alignment = 1
+
+[node name="PredictButton" type="Button" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/XORBlock/XORMargin/XORContent/InputRow"]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+text = "▶ ПРОВЕРИТЬ"
+
+[node name="ResultLabel" type="Label" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/XORBlock/XORMargin/XORContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 22
+text = "Результат: 0.0000"
+horizontal_alignment = 1
+
+[node name="XORProgressBar" type="ProgressBar" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/XORBlock/XORMargin/XORContent"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+show_percentage = false
+
+[node name="ActionButtons" type="HBoxContainer" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/XORBlock/XORMargin/XORContent"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TrainButton" type="Button" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/XORBlock/XORMargin/XORContent/ActionButtons"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+text = "🎓 ОБУЧИТЬ (10к)"
+
+[node name="ResetButton" type="Button" parent="ScrollContainer/MarginContainer/Columns/LeftColumn/XORBlock/XORMargin/XORContent/ActionButtons"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+text = "🔄 СБРОС"
+
+[node name="WeightsTextEdit" type="TextEdit" parent="ScrollContainer/MarginContainer/Columns/LeftColumn"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.6, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_textedit")
+editable = false
+
+[node name="RightColumn" type="VBoxContainer" parent="ScrollContainer/MarginContainer/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="TextBlock" type="PanelContainer" parent="ScrollContainer/MarginContainer/Columns/RightColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="TextMargin" type="MarginContainer" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="TextContent" type="VBoxContainer" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="Header" type="Label" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+text = "💬 Языковой Синтезатор"
+
+[node name="TrainingTextArea" type="TextEdit" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 180)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_textedit")
+placeholder_text = "📚 База знаний для обучения..."
+wrap_mode = 1
+
+[node name="SlirdersRow" type="HBoxContainer" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="VBoxL" type="VBoxContainer" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent/SlirdersRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent/SlirdersRow/VBoxL"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "🎯 Точность обучения"
+horizontal_alignment = 1
+
+[node name="LRSlider" type="HSlider" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent/SlirdersRow/VBoxL"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+min_value = 0.01
+max_value = 0.7
+step = 0.01
+value = 0.15
+
+[node name="VBoxR" type="VBoxContainer" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent/SlirdersRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent/SlirdersRow/VBoxR"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "🎨 Креативность"
+horizontal_alignment = 1
+
+[node name="TempSlider" type="HSlider" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent/SlirdersRow/VBoxR"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+min_value = 0.1
+max_value = 2.0
+step = 0.1
+value = 0.8
+
+[node name="TextProgressBar" type="ProgressBar" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+show_percentage = false
+
+[node name="ControlButtons" type="VBoxContainer" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TextTrainButton" type="Button" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent/ControlButtons"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+text = "🚀 ЗАГРУЗИТЬ И ОБУЧИТЬ"
+
+[node name="StopTrainButton" type="Button" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent/ControlButtons"]
+visible = false
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+text = "⏹️ ОСТАНОВИТЬ"
+
+[node name="SeedInput" type="LineEdit" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent/ControlButtons"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+placeholder_text = "💭 Введите начало фразы..."
+alignment = 1
+
+[node name="GenerateButton" type="Button" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent/ControlButtons"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+text = "✨ СИНТЕЗИРОВАТЬ ОТВЕТ"
+
+[node name="GeneratedLabel" type="Label" parent="ScrollContainer/MarginContainer/Columns/RightColumn/TextBlock/TextMargin/TextContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text = "💡 Ответ появится здесь..."
+autowrap_mode = 3

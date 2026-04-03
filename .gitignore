@@ -1,0 +1,34 @@
+# Godot-specific ignores
+.godot/
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# C# / .NET
+[Oo]bj/
+[Bb]in/
+*.userprefs
+*.sln.docstates
+
+# C++ Build artifacts
+native/build/
+native/out/
+*.obj
+*.o
+*.dll
+*.lib
+*.exp
+*.ilk
+*.pdb
+
+# Dependencies and caches
+.nuget/
+*.nupkg
+packages/
+
+# OS generated files
+.DS_Store
+Thumbs.db
